@@ -19,7 +19,9 @@ npm run build:github-page   # vite build + inject <meta name="apiBase|cspApi|csp
 npm run validate:dist  # MUST pass; see "Compliance guardrails"
 ```
 
-CI (`.github/workflows/build.yml`) runs typecheck → test → build (GitHub Pages variant if any of `API_BASE/TITLE/BACKGROUND_IMAGE/CSP_API/CSP_STATIC` secrets are set) → `validate:dist`, then commits `dist/` onto the `dist` branch on every push to `main`. Don't commit `dist/` on `main`.
+CI (`.github/workflows/build.yml`) runs typecheck → test → build (GitHub Pages variant if any of `API_BASE/TITLE/BACKGROUND_IMAGE/CSP_API/CSP_STATIC` secrets are set) → `validate:dist`, then commits `dist/` onto the `dist` branch on every push to `main`/`master`. GitHub Pages must source the `dist` branch (root). Don't commit `dist/` on `main`.
+
+`build:github-page` only injects cross-origin metadata when `API_BASE` is set; without it the script produces a plain static `dist/` even if other secrets are configured.
 
 `.oxlintrc.json` exists but oxlint is not a dependency and there is no lint script; run `npx oxlint` ad hoc if needed (`src/vendor/**` is ignored).
 

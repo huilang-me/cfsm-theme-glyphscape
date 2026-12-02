@@ -71,6 +71,13 @@ if (!fs.existsSync(indexPath)) {
 
 let html = fs.readFileSync(indexPath, 'utf8')
 
+// Without API_BASE there is no cross-origin backend to point at, so keep the
+// bundle as a plain static build and skip all metadata injection.
+if (!apiBase) {
+  console.log('API_BASE not set — generated a plain static dist/ (no Pages metadata injected).')
+  process.exit(0)
+}
+
 if (title) {
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtmlText(title)}</title>`)
 }

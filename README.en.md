@@ -58,10 +58,11 @@ A port of the Glyphscape status-page theme to **[CF-Server-Monitor](https://gith
 
 ### Option 2: static hosting on GitHub Pages (cross-origin)
 
-1. Under **Settings → Pages**, set the source branch to **`dist`**.
+1. Under **Settings → Pages → Build and deployment**, set **Branch** to **`dist`** with **`/ (root)`** as the directory. Pushing to `main` / `master` makes `.github/workflows/build.yml` build and commit to `dist`, which Pages then publishes; it is served at `https://<owner>.github.io/<repo>/`.
 2. Under **Settings → Secrets and variables → Actions**, add these secrets:
    - `API_BASE`: your Worker origin (several sites comma-separated, no trailing `/`)
    - `TITLE` / `BACKGROUND_IMAGE` / `CSP_API` / `CSP_STATIC` (optional)
+   > Cross-origin metadata is injected only when `API_BASE` is set; without it `build:github-page` produces a plain static `dist/` for same-origin use, and the other secrets (e.g. `TITLE`) do not trigger injection on their own.
 3. On each source site's Cloudflare Worker, add the environment variable `CORS_ALLOWED_ORIGINS` (bare origins, comma-separated).
 
 ## FAQ

@@ -58,10 +58,11 @@
 
 ### 方式二：GitHub Pages 纯静态跨域部署
 
-1. 在 GitHub 仓库 **Settings → Pages** 中将托管分支设为 **`dist`**。
+1. 在 GitHub 仓库 **Settings → Pages → Build and deployment** 中将 **Branch** 设为 **`dist`**、目录保持 **`/ (root)`**。推送到 `main` / `master` 时，`.github/workflows/build.yml` 会自动构建并提交到 `dist` 分支，Pages 随之发布；站点地址为 `https://<用户名>.github.io/<仓库名>/`。
 2. 在仓库 **Settings → Secrets and variables → Actions** 中配置 Secrets：
    - `API_BASE`：你的 Worker origin（多站点逗号分隔，不含尾部 `/`）
    - `TITLE` / `BACKGROUND_IMAGE` / `CSP_API` / `CSP_STATIC`（选填）
+   > 只有配置了 `API_BASE` 才会注入跨域元数据；未配置时 `build:github-page` 只生成普通静态 `dist/`（同源使用），`TITLE` 等其余 Secrets 不会单独触发注入。
 3. 在每个源站 Cloudflare Worker 的环境变量中添加 `CORS_ALLOWED_ORIGINS`（纯 origin、逗号分隔）。
 
 ## 常见问题
